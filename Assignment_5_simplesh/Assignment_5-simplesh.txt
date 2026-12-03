@@ -1,0 +1,194 @@
+Assignment 5 - Simple Shell
+Overview
+In this assignment you will write your own shell in C. Your shell should be called simplesh, and it should
+run commands and return the results similar to the Bash shell you have used.
+Your shell should allow for the redirection of standard input and standard output, and it should support
+both foreground and background processes.
+Your shell should have four built in commands: ls, exit, cd, and status. These are commands that you
+need to implement in C as separate programs which the shell will run using the exec functions. For any
+other command, like echo, cat, and others, you will run the Unix’s build-in commands instead. The build
+in commands in Unix are located in the PATH, so use the appropriate exec function to run them.
+Your shell should also support comments, which are lines beginning with the ‘#’ character.
+
+Specifications
+
+
+Use the colon ‘:’ symbol as a prompt for each command line. Be sure you flush out the prompt each
+time you print it, this makes the test script look nicer.
+
+
+
+The general syntax of a command should be:
+command [arg1 arg2 ...] [< input_file] [> output_file] [&]
+
+
+
+Items in square brackets are optional.
+
+
+
+You can assume that a command is made up of words separated by spaces.
+
+
+
+The special symbols for the redirections, ‘<’, ‘>’, should be surrounded by spaces like other words. If
+standard input or output is to be redirected, the ‘>’ or ‘<’ symbols followed by a filename word must
+appear after all the arguments. Input redirection can appear before or after output redirection.
+
+
+
+If a command is to be executed in the background, the symbol ‘&’ should be at the end of the
+command.
+
+
+
+Your shell does not need to support any quoting; so, arguments with spaces, such as “my file” won’t
+be supported.
+
+
+
+Your shell should support command lines with a maximum length of 2048 characters, and a
+maximum of 512 arguments. You do not need to do any error checking on the syntax of the
+command line.
+
+Command Execution
+
+
+You will use fork, exec, and waitpid to execute commands. The shell should wait for completion of
+foreground commands (commands without the &) before prompting for the next command. The shell
+should not wait for background commands to complete.
+
+
+
+Background commands should have their standard input redirected to /dev/null if the user did not
+specify some other file to take standard input from.
+
+
+
+Your shell should use the PATH variable to look for the non build-in commands. The right version of
+the exec function will do this for you automatically. If a command fails because the shell could not find
+the command to run, then the shell will print an error message and set the exit status to 1.
+
+
+
+You must do any input/output redirections after the fork but before the call to exec. A redirected input
+file should be opened for reading only; if your shell cannot open the file for reading it should print an
+error message and set the exit status to 1. A redirected output file should be opened for write only, it
+should be truncated if it already exists or created if it does not exist. If your shell cannot open the
+output file it should print an error message and set the exit status to 1.
+
+
+
+Be sure that a CTRL-C signal does not terminate your shell, but only the foreground command it is
+running.
+
+
+
+Background commands should not be terminated by a CTRL-C signal.
+
+Built-in Commands
+
+
+Your shell should have four built in commands: ls, exit, cd, and status. These commands should be
+developed and compiled as separate programs that you will run through your shell providing the
+required arguments.
+
+
+
+The ls command should have support the -l option, and it should behave like the Unix’s ls command.
+It can take a directory name as an argument and print its contents. An almost complete version was
+given earlier in the term. You can use that if you want, or you can build the command from scratch.
+
+
+
+The exit command should exit the shell. It doesn’t take any parameters, and it sets the exit status to
+0.
+
+
+
+The cd command changes the working directory. It should take one argument, the path of the
+directory to change to. When the user types cd ~, the shell should change directory to the directory
+specified in the HOME environment variable. Note: When simplesh exits, the working directory
+should be the directory simplesh was launched from.
+
+
+
+The status command prints out the exit status or terminating signal of the last foreground process.
+
+
+
+Finally, your shell should allow blank lines and comments. Any line that begins with the # character is
+a comment line and should be ignored. A blank line (one without any commands) should do nothing;
+your shell should just re-prompt for another command.
+
+Running the Shell
+Run and test the functionality of your shell. Below is an example of tests you can run. Make sure you
+make your own tests as well.
+Test example output. Inputs are given in bold
+: ls
+simplesh simplesh.c
+: ls > junk
+: status
+0
+: cat junk
+junk
+simplesh
+simplesh.c
+: wc < junk
+3 3 21
+: wc < badfile
+simplesh: cannot open badfile for input
+: status
+1
+: badfile
+badfile: no such file or directory
+: sleep 5
+^Cterminated by signal 2
+: status
+terminated by signal 2
+: sleep 15 &
+background pid is 4923
+: ps
+PID TTY TIME CMD
+4923 pts/4 0:00 sleep
+4867 pts/4 1:32 simplesh
+:
+:
+background pid 4923 is done: exit value 0
+: sleep 30 &
+background pid is 4941
+: kill -15 4941
+background pid 4941 is done: terminated by signal 15
+: pwd
+/faculty1/users/pkalatha/CSC2050/assignment_5
+: cd ~
+: pwd
+/faculty1/users/pkalatha/
+: cd CSC2050
+: pwd
+/faculty1/users/pkalatha/CSC2050
+: exit
+
+What to submit
+Please submit a single zip file of your code. You should include the source code for the simplesh, ls,
+status, exit and cd. Also, you need to provide the Makefile that will compile all the code and create the
+appropriate programs needed for the shell to work based on the given specifications.
+
+Hints
+I HIGHLY recommend that you develop this program directly on the server to avoid compatibility issues.
+If you do see ^M characters all over your files, try this command:
+
+%dos2unix bustedFile
+
+Grading Rubric
+Fully working simplesh with Unix commands: 10 points
+Input/Output redirection implementation: 20 points
+Background execution implementation: 10 points
+ls command implementation: 10 points
+exit command implementation: 10 points
+status command implementation: 10 points
+cd command implementation: 10 points
+Documentation: 20 points
+Submitting files in any other way than the one specified: -100 points
+
+
