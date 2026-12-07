@@ -21,14 +21,23 @@
 
 /* entry point of program */
 int main(int argc, char *argv[]){
-	u8 init_cmd_flag;
+	u8 init_cmd_flag = 0;
 	if (argc < 0){
 	 init_cmd_flag = 1;
 	}
 
 	/* set buffer for commands */
-	char buf[4096];
+	char buf[BUFFER_MAX];
+	/* array of pointers to string literalsto be parsed commands */
+	char *cmds[CMD_ARG_MAX];
 	/*begin program */
+
+	/**
+	 * ADD FIRST CHECK HERE
+	 */
+	if (init_cmd_flag){
+
+	}
 	printf("welcome to simplesh!\n");
 	printf("Usage: commmand [arg1 arg2 ...] [< input file ] [>output file]\n");
 
@@ -43,9 +52,13 @@ int main(int argc, char *argv[]){
 			perror("fgets failed\n");
 			return -1;
 		}
-	/* call to helper function to parse commands */
 
+		/* call to helper function to parse commands */
+		simplesh_parseCommand(buf, cmds, (ssize_t)BUFFER_MAX, (ssize_t)CMD_ARG_MAX);
+
+		/* go through each command and identify */
 	}
-	printf("Exiting simplesh...\n:");
+	printf("Exiting simplesh...\n");
+
 	return 0;
 }
