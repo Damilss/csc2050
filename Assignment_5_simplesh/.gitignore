@@ -1,0 +1,5 @@
+# everything make builds
+build/
+/simplesh
+/ls
+simplesh.zip
