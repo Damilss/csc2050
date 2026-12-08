@@ -6,7 +6,8 @@
  * tests for simplesh_parseCommand
  *
  * build + run:
- *   cc -Wall -o test_parse.out test_parseCommand.c simplesh.c && ./test_parse.out
+ *   make build/test_parseCommand.out && ./build/test_parseCommand.out
+ *   (or "make test" from the assignment directory to run every test)
  *
  * assumption: no error checking is needed on the syntax of the command line.
  * every line used here is well formed, the way the assignment describes it:
@@ -15,7 +16,7 @@
  *
  * words are separated by exactly one space, there are no leading or trailing
  * spaces, and the line stays inside the limits (2048 characters, 512 words).
- * lines end in a newline, because that is what fgets leaves in the buffer.
+ * lines end in a newline, because that is what get_line leaves in the buffer.
  *
  * every test runs in its own child process, so a crash or an infinite loop in
  * one test is reported for that test and the rest still run.

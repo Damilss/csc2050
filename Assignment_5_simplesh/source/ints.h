@@ -20,7 +20,7 @@ typedef uint16_t u16;
 typedef uint32_t u32;
 typedef uint64_t u64;
 
-#define MIN(a,b) (((u64)(a) < ((u64)(b) ? a : b)
-#define MAX(a, b) ((u64)(a) > (u64)(b) ? a : b)
+#define MIN(a, b) ((u64)(a) < (u64)(b) ? (a) : (b))
+#define MAX(a, b) ((u64)(a) > (u64)(b) ? (a) : (b))
 
 #endif /* INTS_H */
